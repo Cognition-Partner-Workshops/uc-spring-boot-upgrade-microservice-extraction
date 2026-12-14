@@ -52,6 +52,15 @@ public class ListArticleApiTest extends TestWithCurrentUser {
   }
 
   @Test
+  public void should_get_article_list_with_trailing_slash() throws Exception {
+    ArticleDataList articleDataList = new ArticleDataList(asList(articleDataFixture("1", user)), 1);
+    when(articleQueryService.findRecentArticles(
+            eq("java"), eq(null), eq(null), eq(new Page(0, 20)), eq(null)))
+        .thenReturn(articleDataList);
+    RestAssuredMockMvc.when().get("/articles/?tag=java&offset=0").then().statusCode(200);
+  }
+
+  @Test
   public void should_get_feeds_401_without_login() throws Exception {
     RestAssuredMockMvc.when().get("/articles/feed").prettyPeek().then().statusCode(401);
   }
